@@ -17,7 +17,7 @@ then
 else
 	dash='-'
 	if [ "x$1" = "x" ]; then
-		nver="$(curl -s https://github.com/topjohnwu/Magisk/releases | grep -m 1 -Poe 'Magisk v[\d\.]+' | cut -d ' ' -f 2)"
+		nver="v27.0"
 	else
 		nver="$1"
 	fi
@@ -31,7 +31,7 @@ if [ \( -n "$nver" \) -a \( "$nver" != "$ver" \) -o ! \( -f "$DIR/magiskinit" \)
 then
 	echo "Updating Magisk from $ver to $nver"
 	curl -s --output "$DIR/magisk.zip" -L "$magisk_link"
-	if fgrep 'Not Found' "$DIR/magisk.zip"; then
+	if grep -Fq 'Not Found' "$DIR/magisk.zip"; then
 		curl -s --output "$DIR/magisk.zip" -L "${magisk_link%.apk}.zip"
 	fi
 	if unzip -o "$DIR/magisk.zip" arm/magiskinit64 -d "$DIR"; then
